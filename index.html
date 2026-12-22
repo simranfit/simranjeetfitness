@@ -342,11 +342,8 @@
                         </div>
 
                         <!-- Key Stats Row -->
-                        <div class="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-borderSubtle text-center">
-                            <div id="case-months" class="invisible p-3 rounded-xl bg-obsidian/70 border border-borderSubtle">
-                                <div class="font-display font-extrabold text-lg sm:text-xl text-lime-400">10 Mo</div>
-                                <div class="text-[11px] text-gray-400 mt-0.5">Consistent</div>
-                            </div>
+                        <div class="grid grid-cols-2 gap-3 mt-8 pt-6 border-t border-borderSubtle text-center">
+                            
                             <div class="p-3 rounded-xl bg-obsidian/70 border border-borderSubtle">
                                 <div class="font-display font-extrabold text-lg sm:text-xl text-lime-400">Real</div>
                                 <div class="text-[11px] text-gray-400 mt-0.5">Food First</div>
@@ -1037,7 +1034,6 @@
             ['img-after-side'].forEach(id => document.getElementById(id).src = s.after);
             document.getElementById('lbl-before-side').textContent = s.sideB;
             document.getElementById('lbl-after-side').textContent = s.sideA;
-            document.getElementById('case-months').classList.toggle('invisible', n !== 1);
             const pill = document.getElementById('pill-dates');
             pill.textContent = s.pill;
             pill.classList.toggle('hidden', !s.pill);
