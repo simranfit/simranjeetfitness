@@ -314,19 +314,6 @@
                         </div>
 
                         <div class="space-y-6">
-                            <!-- Timeline -->
-                            <div id="case-timeline" class="hidden flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center shrink-0 mt-0.5">
-                                    <i data-lucide="calendar" class="w-5 h-5 text-lime-400"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wide">Timeline</h4>
-                                    <p class="text-gray-300 text-sm mt-1 leading-relaxed">
-                                        <strong class="text-white">10 Months</strong>. Steady, sustainable progress without burning out.
-                                    </p>
-                                </div>
-                            </div>
-
                             <!-- Approach -->
                             <div class="flex items-start gap-4">
                                 <div class="w-10 h-10 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center shrink-0 mt-0.5">
@@ -1050,7 +1037,6 @@
             ['img-after-side'].forEach(id => document.getElementById(id).src = s.after);
             document.getElementById('lbl-before-side').textContent = s.sideB;
             document.getElementById('lbl-after-side').textContent = s.sideA;
-            document.getElementById('case-timeline').classList.toggle('hidden', n !== 1);
             document.getElementById('case-months').classList.toggle('invisible', n !== 1);
             const pill = document.getElementById('pill-dates');
             pill.textContent = s.pill;
