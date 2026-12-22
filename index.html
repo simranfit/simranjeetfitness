@@ -47,6 +47,14 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
+        /* Header tabs */
+        .nav-tab { padding: 0.5rem 1rem; border-radius: 9999px; font-size: 13px; font-weight: 600; color: #cbd5e1; transition: background-color .2s, color .2s; white-space: nowrap; }
+        .nav-tab:hover { color: #fff; background: rgba(255,255,255,0.06); }
+        .nav-tab.is-active { background: #a3e635; color: #0b1220; }
+        .nav-tab-m { display: block; text-align: center; padding: 0.75rem 0.5rem; border-radius: 0.75rem; color: #e2e8f0; background: #0b1220; border: 1px solid #243350; transition: all .2s; }
+        .nav-tab-m:hover { border-color: rgba(163,230,53,.5); color: #a3e635; }
+        .nav-tab-m.is-active { background: #a3e635; color: #0b1220; border-color: #a3e635; }
+
         /* Subtle radial glow behind hero */
         .hero-glow {
             background: radial-gradient(circle at 50% 20%, rgba(132, 204, 22, 0.14) 0%, rgba(163, 230, 53, 0.04) 40%, rgba(11, 18, 32, 0) 70%);
@@ -137,21 +145,21 @@
                 </a>
 
                 <!-- Desktop Links -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-                    <a href="#transformation" class="hover:text-lime-400 transition-colors">Transformation</a>
-                    <a href="#testimonials" class="hover:text-lime-400 transition-colors">Clients</a>
-                    <a href="#meals" class="hover:text-lime-400 transition-colors">Meals</a>
-                    <a href="#how-we-work" class="hover:text-lime-400 transition-colors">How We Work</a>
-                    <a href="#programs" class="hover:text-lime-400 transition-colors">Programs</a>
-                    <a href="#faq" class="hover:text-lime-400 transition-colors">FAQ</a>
-                </nav>
+                <nav id="nav-tabs" class="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface/80 border border-borderSubtle">
+                        <a href="#transformation" class="nav-tab">Transformation</a>
+                        <a href="#testimonials" class="nav-tab">Clients</a>
+                        <a href="#meals" class="nav-tab">Meals</a>
+                        <a href="#how-we-work" class="nav-tab">How We Work</a>
+                        <a href="#programs" class="nav-tab">Programs</a>
+                        <a href="#faq" class="nav-tab">FAQ</a>
+                    </nav>
 
                 <!-- CTA Button + Mobile Toggle -->
                 <div class="flex items-center gap-3">
                     <a href="#customize" class="inline-flex items-center justify-center px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-lime-500 hover:bg-lime-400 text-obsidian font-display font-bold text-xs sm:text-sm transition-all shadow-lg shadow-lime-500/25 active:scale-95">
                         Start Your Transformation
                     </a>
-                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-surface">
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-surface">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
@@ -159,16 +167,16 @@
         </div>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-borderSubtle bg-surface/95 backdrop-blur-md">
-            <div class="px-4 py-4 space-y-2 text-sm font-medium">
-                <a href="#transformation" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-lime-400">Transformation</a>
-                <a href="#testimonials" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-lime-400">Clients</a>
-                <a href="#meals" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-lime-400">Meals</a>
-                <a href="#how-we-work" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-lime-400">How We Work</a>
-                <a href="#programs" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-lime-400">Programs</a>
-                <a href="#faq" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-lime-400">FAQ</a>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-borderSubtle bg-surface/95 backdrop-blur-md">
+                <div class="px-4 py-4 grid grid-cols-2 gap-2 text-sm font-semibold">
+                    <a href="#transformation" class="nav-tab-m">Transformation</a>
+                    <a href="#testimonials" class="nav-tab-m">Clients</a>
+                    <a href="#meals" class="nav-tab-m">Meals</a>
+                    <a href="#how-we-work" class="nav-tab-m">How We Work</a>
+                    <a href="#programs" class="nav-tab-m">Programs</a>
+                    <a href="#faq" class="nav-tab-m">FAQ</a>
+                </div>
             </div>
-        </div>
     </header>
 
     <!-- Hero Section -->
@@ -923,6 +931,21 @@
     <script>
         // Initialize Lucide icons
         lucide.createIcons();
+
+        // Highlight the tab of the section currently on screen
+        const spyIds = ['transformation', 'testimonials', 'meals', 'how-we-work', 'programs', 'customize', 'faq'];
+        function updateActiveTab() {
+            let active = '';
+            for (const id of spyIds) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= 140) active = id;
+            }
+            document.querySelectorAll('.nav-tab, .nav-tab-m').forEach(a => {
+                a.classList.toggle('is-active', a.getAttribute('href') === '#' + active);
+            });
+        }
+        window.addEventListener('scroll', updateActiveTab, { passive: true });
+        updateActiveTab();
 
         // Mobile Navigation Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
